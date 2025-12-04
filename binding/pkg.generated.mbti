@@ -1,0 +1,495 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "fgeygfe/vsc/binding"
+
+// Values
+pub fn create_client(String, String, String, String) -> Client
+
+pub fn create_server_stdio() -> JSServer
+
+pub fn get_field(String, String) -> String?
+
+pub fn log_message(JSServer, Int, String) -> Unit
+
+pub fn log_message_type(JSServer, MessageType, String) -> Unit
+
+pub fn make_location(String, Range) -> Location
+
+pub fn make_position(Int, Int) -> Position
+
+pub fn make_range(Position, Position) -> Range
+
+pub fn make_text_document_position_params(TextDocumentIdentifier, Position) -> TextDocumentPositionParams
+
+pub fn message_type_to_int(MessageType) -> Int
+
+pub let methods : Methods
+
+pub fn on_code_action(JSServer, (String) -> String) -> Unit
+
+pub fn on_completion(JSServer, (String) -> String) -> Unit
+
+pub fn on_definition(JSServer, (String) -> String) -> Unit
+
+pub fn on_did_change(JSServer, (String) -> Unit) -> Unit
+
+pub fn on_did_close(JSServer, (String) -> Unit) -> Unit
+
+pub fn on_did_open(JSServer, (String) -> Unit) -> Unit
+
+pub fn on_document_symbol(JSServer, (String) -> String) -> Unit
+
+pub fn on_hover(JSServer, (String) -> String) -> Unit
+
+pub fn on_initialize(JSServer, (String) -> String) -> Unit
+
+pub fn on_initialized(JSServer, () -> Unit) -> Unit
+
+pub fn on_references(JSServer, (String) -> String) -> Unit
+
+pub fn on_rename(JSServer, (String) -> String) -> Unit
+
+pub fn parse(String) -> String
+
+pub fn send_diagnostics(JSServer, String, String) -> Unit
+
+pub fn send_diagnostics_array(JSServer, String, Array[Diagnostic]) -> Unit
+
+pub fn send_notification(Client, String, String) -> Unit
+
+pub fn send_request(Client, String, String) -> String
+
+pub fn show_message(JSServer, Int, String) -> Unit
+
+pub fn show_message_type(JSServer, MessageType, String) -> Unit
+
+pub fn start(JSServer) -> Unit
+
+pub fn start_client(Client) -> Unit
+
+pub fn stop_client(Client) -> Unit
+
+pub fn stringify(String) -> String
+
+pub fn to_json_string(Array[(String, String)]) -> String
+
+// Errors
+
+// Types and methods
+pub struct Client {
+  js_client_val : JSClient
+}
+
+pub struct ClientCapabilities {
+  workspace : WorkspaceClientCapabilities?
+  text_document : TextDocumentClientCapabilities?
+}
+pub impl Eq for ClientCapabilities
+pub impl Show for ClientCapabilities
+
+pub struct CodeAction {
+  title : String
+  kind : String?
+  diagnostics : Array[Diagnostic]?
+  edit : WorkspaceEdit?
+  command : Command?
+}
+pub impl Eq for CodeAction
+pub impl Show for CodeAction
+
+pub struct CodeActionContext {
+  diagnostics : Array[Diagnostic]
+  only : Array[String]?
+}
+pub impl Eq for CodeActionContext
+pub impl Show for CodeActionContext
+
+pub struct CodeActionParams {
+  text_document : TextDocumentIdentifier
+  range : Range
+  context : CodeActionContext
+}
+pub impl Eq for CodeActionParams
+pub impl Show for CodeActionParams
+
+pub struct Command {
+  title : String
+  command : String
+  arguments : Array[String]?
+}
+pub impl Eq for Command
+pub impl Show for Command
+
+pub struct CompletionContext {
+  trigger_kind : Int
+  trigger_character : String?
+}
+pub impl Eq for CompletionContext
+pub impl Show for CompletionContext
+
+pub(all) struct CompletionItem {
+  label : String
+  kind : CompletionItemKind?
+  detail : String?
+  documentation : String?
+  insert_text : String?
+}
+pub impl Eq for CompletionItem
+pub impl Show for CompletionItem
+
+pub(all) enum CompletionItemKind {
+  Text
+  Method
+  Function
+  Constructor
+  Field
+  Variable
+  Class
+  Interface
+  Module
+  Property
+  Unit
+  Value
+  Enum
+  Keyword
+  Snippet
+  Color
+  File
+  Reference
+  Folder
+  EnumMember
+  Constant
+  Struct
+  Event
+  Operator
+  TypeParameter
+}
+pub impl Eq for CompletionItemKind
+pub impl Show for CompletionItemKind
+
+pub(all) struct CompletionList {
+  is_incomplete : Bool
+  items : Array[CompletionItem]
+}
+pub impl Eq for CompletionList
+pub impl Show for CompletionList
+
+pub struct CompletionOptions {
+  resolve_provider : Bool?
+  trigger_characters : Array[String]?
+}
+pub impl Eq for CompletionOptions
+pub impl Show for CompletionOptions
+
+pub struct CompletionParams {
+  text_document : TextDocumentIdentifier
+  position : Position
+  context : CompletionContext?
+}
+pub impl Eq for CompletionParams
+pub impl Show for CompletionParams
+
+pub(all) struct Diagnostic {
+  range : Range
+  severity : DiagnosticSeverity?
+  code : String?
+  source : String?
+  message : String
+}
+pub impl Eq for Diagnostic
+pub impl Show for Diagnostic
+
+pub(all) enum DiagnosticSeverity {
+  Error
+  Warning
+  Information
+  Hint
+}
+pub impl Eq for DiagnosticSeverity
+pub impl Show for DiagnosticSeverity
+
+pub struct DocumentSymbol {
+  name : String
+  detail : String?
+  kind : SymbolKind
+  deprecated : Bool?
+  range : Range
+  selection_range : Range
+  children : Array[DocumentSymbol]?
+}
+pub impl Eq for DocumentSymbol
+pub impl Show for DocumentSymbol
+
+pub(all) struct Hover {
+  contents : String
+  range : Range?
+}
+pub impl Eq for Hover
+pub impl Show for Hover
+
+pub struct InitializeParams {
+  process_id : Int?
+  root_path : String?
+  root_uri : String?
+  initialization_options : String?
+  capabilities : ClientCapabilities?
+  trace : String?
+  workspace_folders : Array[WorkspaceFolder]?
+}
+pub impl Eq for InitializeParams
+pub impl Show for InitializeParams
+
+pub struct InitializeResult {
+  capabilities : ServerCapabilities
+  server_info : ServerInfo?
+}
+pub impl Eq for InitializeResult
+pub impl Show for InitializeResult
+
+pub type JSClient
+
+pub type JSConnection
+
+pub type JSInitializeParams
+
+pub type JSInitializeResult
+
+pub type JSLanguageClientOptions
+
+#alias(Server)
+pub type JSServer
+
+pub type JSServerCapabilities
+
+pub type JSTextDocumentSyncOptions
+
+pub struct Location {
+  uri : String
+  range : Range
+}
+pub impl Eq for Location
+pub impl Show for Location
+
+pub(all) enum MessageType {
+  Error
+  Warning
+  Info
+  Log
+}
+pub impl Eq for MessageType
+pub impl Show for MessageType
+
+pub struct Methods {
+  initialize : String
+  initialized : String
+  shutdown : String
+  exit : String
+  text_document_did_open : String
+  text_document_did_change : String
+  text_document_did_close : String
+  text_document_did_save : String
+  text_document_completion : String
+  completion_item_resolve : String
+  text_document_hover : String
+  text_document_definition : String
+  text_document_references : String
+  text_document_document_symbol : String
+  text_document_code_action : String
+  text_document_rename : String
+  workspace_symbol : String
+  workspace_execute_command : String
+  window_show_message : String
+  window_log_message : String
+}
+
+pub(all) struct Position {
+  line : Int
+  character : Int
+}
+pub impl Compare for Position
+pub impl Eq for Position
+pub impl Show for Position
+
+pub(all) struct Range {
+  start : Position
+  end : Position
+}
+pub impl Eq for Range
+pub impl Show for Range
+
+pub struct ReferenceContext {
+  include_declaration : Bool
+}
+pub impl Eq for ReferenceContext
+pub impl Show for ReferenceContext
+
+pub struct ReferenceParams {
+  text_document : TextDocumentIdentifier
+  position : Position
+  context : ReferenceContext
+}
+pub impl Eq for ReferenceParams
+pub impl Show for ReferenceParams
+
+pub struct RenameParams {
+  text_document : TextDocumentIdentifier
+  position : Position
+  new_name : String
+}
+pub impl Eq for RenameParams
+pub impl Show for RenameParams
+
+pub struct ServerCapabilities {
+  text_document_sync : Int?
+  hover_provider : Bool?
+  completion_provider : CompletionOptions?
+  signature_help_provider : Bool?
+  definition_provider : Bool?
+  references_provider : Bool?
+  document_highlight_provider : Bool?
+  document_symbol_provider : Bool?
+  workspace_symbol_provider : Bool?
+  code_action_provider : Bool?
+  code_lens_provider : Bool?
+  document_formatting_provider : Bool?
+  document_range_formatting_provider : Bool?
+  document_on_type_formatting_provider : Bool?
+  rename_provider : Bool?
+  document_link_provider : Bool?
+  color_provider : Bool?
+  folding_range_provider : Bool?
+  execute_command_provider : Bool?
+}
+pub impl Eq for ServerCapabilities
+pub impl Show for ServerCapabilities
+
+pub struct ServerInfo {
+  name : String
+  version : String?
+}
+pub impl Eq for ServerInfo
+pub impl Show for ServerInfo
+
+pub enum SymbolKind {
+  File
+  Module
+  Namespace
+  Package
+  Class
+  Method
+  Property
+  Field
+  Constructor
+  Enum
+  Interface
+  Function
+  Variable
+  Constant
+  String
+  Number
+  Boolean
+  Array
+  Object
+  Key
+  Null
+  EnumMember
+  Struct
+  Event
+  Operator
+  TypeParameter
+}
+pub impl Eq for SymbolKind
+pub impl Show for SymbolKind
+
+pub struct TextDocumentClientCapabilities {
+  synchronization : Bool?
+  completion : Bool?
+  hover : Bool?
+  signature_help : Bool?
+  references : Bool?
+  document_highlight : Bool?
+  document_symbol : Bool?
+  formatting : Bool?
+  range_formatting : Bool?
+  on_type_formatting : Bool?
+  definition : Bool?
+  code_action : Bool?
+  code_lens : Bool?
+  document_link : Bool?
+  rename : Bool?
+}
+pub impl Eq for TextDocumentClientCapabilities
+pub impl Show for TextDocumentClientCapabilities
+
+pub struct TextDocumentEdit {
+  text_document : VersionedTextDocumentIdentifier
+  edits : Array[TextEdit]
+}
+pub impl Eq for TextDocumentEdit
+pub impl Show for TextDocumentEdit
+
+pub(all) struct TextDocumentIdentifier {
+  uri : String
+}
+pub impl Eq for TextDocumentIdentifier
+pub impl Show for TextDocumentIdentifier
+
+pub(all) struct TextDocumentItem {
+  uri : String
+  language_id : String
+  version : Int
+  text : String
+}
+pub impl Eq for TextDocumentItem
+pub impl Show for TextDocumentItem
+
+#alias(DefinitionParams)
+#alias(HoverParams)
+pub struct TextDocumentPositionParams {
+  text_document : TextDocumentIdentifier
+  position : Position
+}
+pub impl Eq for TextDocumentPositionParams
+pub impl Show for TextDocumentPositionParams
+
+pub struct TextEdit {
+  range : Range
+  new_text : String
+}
+pub impl Eq for TextEdit
+pub impl Show for TextEdit
+
+pub(all) struct VersionedTextDocumentIdentifier {
+  uri : String
+  version : Int
+}
+pub impl Eq for VersionedTextDocumentIdentifier
+pub impl Show for VersionedTextDocumentIdentifier
+
+pub struct WorkspaceClientCapabilities {
+  apply_edit : Bool?
+  workspace_edit : Bool?
+}
+pub impl Eq for WorkspaceClientCapabilities
+pub impl Show for WorkspaceClientCapabilities
+
+pub struct WorkspaceEdit {
+  changes : Array[(String, Array[TextEdit])]?
+  document_changes : Array[TextDocumentEdit]?
+}
+pub impl Eq for WorkspaceEdit
+pub impl Show for WorkspaceEdit
+
+pub struct WorkspaceFolder {
+  uri : String
+  name : String
+}
+pub impl Eq for WorkspaceFolder
+pub impl Show for WorkspaceFolder
+
+// Type aliases
+pub type JsonString = String
+
+pub type URI = String
+
+// Traits
+

@@ -1,0 +1,9 @@
+{
+  "is-main": true,
+  "import": [
+    {
+      "path": "fgeygfe/vsc/binding",
+      "alias": "lsp"
+    }
+  ]
+}
